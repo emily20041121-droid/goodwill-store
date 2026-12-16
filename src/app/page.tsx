@@ -12,115 +12,117 @@ const player = {
 
 export default function Home() {
   return (
-    <div className="px-5">
-      {/* 상단: 제목 + 양옆 성 */}
-      <header className="relative h-[176px]">
+    // 화면 높이를 꽉 채우고, 남는 높이는 상단(하늘)이 가져감 → 배너 바로 밑에 마을이 붙음
+    <div className="flex min-h-full flex-col px-[18px] pb-[calc(var(--tabbar-h)+var(--village-h)-6px)]">
+      <header className="relative -mx-[18px] min-h-[178px] flex-1">
+        <button
+          type="button"
+          aria-label="설정"
+          className="absolute right-5 top-3 z-10 p-1 text-white drop-shadow-[0_2px_3px_rgb(40_52_150/0.4)] active:scale-90"
+        >
+          <Settings size={30} strokeWidth={2.3} />
+        </button>
+
         <Image
           src="/assets/castle-left.png"
           alt=""
-          width={216}
-          height={252}
+          width={232}
+          height={352}
           priority
-          className="fade-edges absolute -left-6 top-[70px] w-[92px]"
+          className="fade-island absolute bottom-0 left-0 w-[80px]"
         />
         <Image
           src="/assets/castle-right.png"
           alt=""
-          width={294}
-          height={264}
+          width={334}
+          height={280}
           priority
-          className="fade-edges absolute -right-6 top-[60px] w-[124px]"
+          className="fade-island absolute bottom-0 right-0 w-[116px]"
         />
 
-        <button
-          type="button"
-          aria-label="설정"
-          className="absolute right-0 top-4 rounded-full p-1.5 text-white drop-shadow active:scale-90"
-        >
-          <Settings size={26} strokeWidth={2.4} />
-        </button>
-
-        <h1 className="title-outline absolute left-[62px] top-[58px] text-[34px] font-black leading-[1.15]">
+        <h1 className="title-soft absolute bottom-[50px] left-[82px] text-[33px] font-black leading-[1.18]">
           오늘도
           <br />
-          <span className="ml-7">굿윌스토어</span>
+          <span className="ml-[26px]">굿윌스토어</span>
         </h1>
         <Sparkle
           aria-hidden
-          size={22}
-          className="absolute left-[188px] top-[60px] fill-white text-white drop-shadow"
+          size={26}
+          strokeWidth={0}
+          className="absolute bottom-[100px] left-[203px] fill-white drop-shadow-[0_2px_4px_rgb(40_52_150/0.4)]"
         />
       </header>
 
       {/* PLAYER ID 카드 */}
       <section
         aria-label="내 회원 카드"
-        className="relative rounded-[26px] bg-cream px-5 pb-4 pt-4 shadow-card"
+        className="relative rounded-[24px] bg-cream px-[30px] pb-5 pt-5 shadow-card"
       >
-        <CornerTicks />
+        <CornerHatch className="right-4 top-4" />
+        <CornerHatch className="bottom-4 left-4" />
+        <CornerHatch className="bottom-4 right-4 -scale-x-100" />
 
-        <h2 className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight">
-          <span aria-hidden className="h-4 w-1.5 -skew-x-12 rounded-sm bg-brand-tint" />
+        <h2 className="-ml-3 flex items-center gap-2 text-[20px] font-black tracking-tight">
+          <span aria-hidden className="h-[15px] w-[9px] -skew-x-[20deg] rounded-[2px] bg-brand-tint" />
           PLAYER ID
         </h2>
 
-        <div className="mt-3 flex items-center gap-4">
+        <div className="mt-4 flex items-center">
           <Image
             src="/assets/avatar.png"
             alt="내 프로필 사진"
-            width={300}
-            height={294}
-            className="h-[100px] w-[102px] rounded-2xl object-cover"
+            width={312}
+            height={304}
+            className="h-[108px] w-[112px] rounded-[16px] object-cover"
           />
-          <div className="h-[92px] w-px bg-line" aria-hidden />
+          <div aria-hidden className="mx-4 h-[104px] w-px bg-line" />
           <dl className="relative flex-1">
             <dt className="text-[12px] font-medium text-navy-soft">닉네임</dt>
-            <dd className="text-[22px] font-extrabold leading-tight">{player.nickname}</dd>
-            <dt className="mt-2 text-[12px] font-medium text-navy-soft">등급</dt>
-            <dd className="mt-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-brand to-brand-deep px-3 py-1.5 text-[14px] font-extrabold text-white shadow-[0_2px_0_rgb(23_25_85/0.25)]">
-                <Gem size={16} className="fill-white/30" />
+            <dd className="mt-0.5 text-[24px] font-black leading-tight">{player.nickname}</dd>
+            <dt className="mt-3 text-[12px] font-medium text-navy-soft">등급</dt>
+            <dd className="mt-1.5">
+              <span className="inline-flex h-[28px] items-center gap-1.5 rounded-full bg-brand pl-2.5 pr-4 text-[15px] font-extrabold text-white">
+                <Gem size={18} className="fill-sky-200 text-white" strokeWidth={1.8} />
                 {player.grade}
               </span>
             </dd>
-            <Sparkle aria-hidden size={18} className="absolute right-1 top-8 fill-amber-300 text-amber-300" />
-            <Sparkle aria-hidden size={11} className="absolute right-6 top-14 fill-amber-300 text-amber-300" />
+            <Sparkle aria-hidden size={20} strokeWidth={0} className="absolute right-0 top-[38px] fill-amber-300" />
+            <Sparkle aria-hidden size={13} strokeWidth={0} className="absolute -right-2 top-[60px] fill-amber-300" />
           </dl>
         </div>
 
-        <div className="mt-4 border-t-2 border-dashed border-brand-tint" aria-hidden />
+        <div aria-hidden className="mt-5 border-t-[2.5px] border-dotted border-brand-dot" />
 
         <div className="mt-3 flex flex-col items-center">
-          <Barcode code={player.memberCode} className="h-12 w-[230px] text-navy" />
-          <p className="mt-1.5 text-[13px] font-semibold">멤버십 바코드</p>
+          <Barcode code={player.memberCode} className="h-[36px] w-[210px] text-navy" />
+          <p className="mt-2 text-[14px] font-bold">멤버십 바코드</p>
         </div>
       </section>
 
       {/* 시즌 엔딩 리워드 배너 */}
       <Link
         href="/quest"
-        className="relative mt-4 block h-[112px] overflow-hidden rounded-[22px] border-2 border-white/70 shadow-card active:scale-[0.99]"
-        style={{
-          background:
-            "radial-gradient(40% 50% at 75% 20%, rgb(255 255 255 / 0.35), transparent 70%), linear-gradient(105deg, #5b78ee 0%, #7d95f6 55%, #a6b9fc 100%)",
-        }}
+        className="relative mt-[22px] block h-[115px] shrink-0 overflow-hidden rounded-[20px] border-[2px] border-white/80 shadow-card active:scale-[0.99]"
+        style={{ background: "linear-gradient(100deg, #536acd 0%, #5f78d8 50%, #6680e2 100%)" }}
       >
-        <div className="relative z-10 px-5 pt-4 text-white">
-          <p className="text-[21px] font-extrabold tracking-tight drop-shadow-sm">시즌 엔딩 리워드</p>
-          <p className="mt-1 text-[13px] font-medium leading-snug text-white/95">
+        <Image
+          src="/assets/chest.png"
+          alt=""
+          width={336}
+          height={328}
+          className="fade-x absolute bottom-0 left-[196px] h-full w-auto"
+        />
+        <div className="relative z-10 pl-[22px] pt-[16px] text-white">
+          <p className="text-[24px] font-black tracking-tight drop-shadow-[0_2px_2px_rgb(20_30_100/0.3)]">
+            시즌 엔딩 리워드
+          </p>
+          <p className="mt-1.5 text-[14.5px] font-medium leading-[1.45]">
             퀘스트를 완료하고
             <br />
             특별한 보상을 받아보세요!
           </p>
         </div>
-        <Image
-          src="/assets/chest.png"
-          alt=""
-          width={300}
-          height={258}
-          className="absolute bottom-0 right-10 w-[108px] fade-edges"
-        />
-        <span className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy shadow">
+        <span className="absolute right-3 top-1/2 z-10 flex h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy shadow">
           <ArrowRight size={18} strokeWidth={2.6} />
         </span>
       </Link>
@@ -128,15 +130,20 @@ export default function Home() {
   );
 }
 
-// 카드 네 모서리의 작은 사선 장식
-function CornerTicks() {
-  const base = "pointer-events-none absolute h-3 w-3 border-brand-tint";
+// 카드 모서리의 사선 점선 장식
+function CornerHatch({ className }: { className: string }) {
   return (
-    <>
-      <span aria-hidden className={`${base} left-3 top-3 border-l-2 border-t-2 rounded-tl`} />
-      <span aria-hidden className={`${base} right-3 top-3 border-r-2 border-t-2 rounded-tr`} />
-      <span aria-hidden className={`${base} bottom-3 left-3 border-b-2 border-l-2 rounded-bl`} />
-      <span aria-hidden className={`${base} bottom-3 right-3 border-b-2 border-r-2 rounded-br`} />
-    </>
+    <svg aria-hidden viewBox="0 0 20 20" className={`absolute h-5 w-5 text-brand-dot ${className}`}>
+      <line
+        x1="3"
+        y1="3"
+        x2="17"
+        y2="17"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeDasharray="2.6 2"
+        strokeLinecap="butt"
+      />
+    </svg>
   );
 }

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#839cfc",
+  themeColor: "#829bfb",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -21,20 +21,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {/* 폰 한 대 크기의 앱 화면. PC에서는 가운데 정렬 */}
         <div className="sky-bg relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden shadow-2xl">
-          {/* 하단 마을 그림: 모든 화면 공통 배경 */}
-          <Image
-            src="/assets/village.png"
-            alt=""
-            width={1017}
-            height={228}
-            priority
-            className="fade-top pointer-events-none absolute inset-x-0 bottom-[64px] w-full select-none"
-          />
+          <main className="scrollbar-none relative z-10 flex-1 overflow-y-auto">{children}</main>
 
-          <main className="scrollbar-none relative z-10 flex-1 overflow-y-auto pb-28">
-            {children}
-          </main>
-
+          {/* 하단: 마을 그림이 탭바 바로 위에 붙어 있음 (모든 화면 공통) */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0">
+            <Image
+              src="/assets/village.png"
+              alt=""
+              width={1108}
+              height={228}
+              priority
+              className="fade-top block w-full select-none"
+            />
+            <div className="h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))]" />
+          </div>
           <BottomNav />
         </div>
       </body>

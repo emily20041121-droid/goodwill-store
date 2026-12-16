@@ -16,9 +16,9 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="하단 메뉴"
-      className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] border-t border-white/80 bg-cream-tab px-6 pt-3 pb-[max(14px,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_-8px_rgb(40_52_140/0.35)]"
+      className="absolute inset-x-0 bottom-0 z-20 rounded-t-[22px] bg-cream-tab pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_14px_-6px_rgb(40_52_140/0.3)]"
     >
-      <ul className="flex items-center justify-between">
+      <ul className="flex h-[var(--tabbar-h)] items-center px-6">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
@@ -26,16 +26,14 @@ export default function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className="group flex flex-col items-center gap-1 py-1"
+                className="flex flex-col items-center gap-0.5 text-navy transition active:scale-90"
               >
-                <span
-                  className={`flex h-9 w-12 items-center justify-center rounded-xl transition ${
-                    active ? "bg-navy text-white" : "text-navy group-active:scale-90"
-                  }`}
-                >
-                  <Icon size={24} strokeWidth={active ? 2.4 : 2} />
-                </span>
-                <span className={`text-[13px] ${active ? "font-bold" : "font-semibold"} text-navy`}>
+                <Icon
+                  size={23}
+                  strokeWidth={active ? 2.5 : 2}
+                  className={active ? "fill-brand-tint" : ""}
+                />
+                <span className={`text-[12px] ${active ? "font-extrabold" : "font-semibold"}`}>
                   {label}
                 </span>
               </Link>
