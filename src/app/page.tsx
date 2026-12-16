@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Gem, Sparkle } from "lucide-react";
 import Barcode from "@/components/Barcode";
+import SettingsButton from "@/components/SettingsButton";
 
 // 나중에 로그인 붙이면 여기만 실제 데이터로 바꾸면 됨
 const player = {
@@ -27,11 +28,7 @@ export default function Home() {
           />
           <h1 className="sr-only">오늘도 굿윌스토어</h1>
           {/* 그림 속 톱니바퀴 위에 겹친 실제 설정 버튼 */}
-          <button
-            type="button"
-            aria-label="설정"
-            className="absolute left-[86.5%] top-[8%] h-[22%] w-[9.5%] rounded-full active:bg-white/20"
-          />
+          <SettingsButton />
         </div>
       </header>
 

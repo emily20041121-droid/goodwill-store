@@ -86,3 +86,10 @@ body {
 .fade-bottom {
   mask-image: linear-gradient(to top, transparent 0%, #000 14%);
 }
+
+/* 코드 틀렸을 때 입력칸 흔들기 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
