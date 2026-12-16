@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 export const card = "rounded-[22px] bg-cream shadow-card";
 
 /** 화면 공통 여백: 아래쪽은 마을 그림 + 탭바 높이만큼 비워둠 */
-export const screen = "px-[18px] pb-[calc(var(--tabbar-h)+var(--village-h)*0.7)]";
+export const screen = "px-6 pb-[calc(var(--tabbar-h)+var(--village-h)*0.7)]";
 
 /** 상단 제목 + 오른쪽 떠 있는 섬 그림 */
 export function PageHeader({
@@ -22,23 +22,24 @@ export function PageHeader({
   back?: string;
   action?: ReactNode;
 }) {
+  // 위 여백: 폰 상태바(노치) 높이 + 넉넉한 여유
   return (
-    <header className="relative -mx-[18px] h-[124px]">
+    <header className="relative -mx-6 h-[calc(152px+env(safe-area-inset-top))]">
       <Image
         src="/assets/island.png"
         alt=""
         width={360}
         height={164}
         priority
-        className={`fade-edges pointer-events-none absolute top-1 w-[184px] ${action ? "right-10" : "right-0"}`}
+        className={`fade-edges pointer-events-none absolute top-[calc(env(safe-area-inset-top)+18px)] w-[184px] ${action ? "right-10" : "right-0"}`}
       />
-      <BackButton fallback={back} className="absolute left-3 top-4" />
+      <BackButton fallback={back} className="absolute left-3 top-[calc(env(safe-area-inset-top)+22px)]" />
       {/* 홈 상단 "오늘도 굿윌스토어"와 같은 느낌: 흰 글씨 + 아래로 번지는 푸른 그림자 + 반짝이 */}
-      <h1 className="title-home absolute bottom-4 left-5 flex items-start gap-1.5 text-[30px] font-bold tracking-[-0.02em] text-white">
+      <h1 className="title-home absolute bottom-5 left-5 flex items-start gap-1.5 text-[30px] font-bold tracking-[-0.02em] text-white">
         {title}
         <Sparkle aria-hidden size={15} strokeWidth={0} className="mt-0.5 fill-white" />
       </h1>
-      {action && <div className="absolute right-4 top-[52px]">{action}</div>}
+      {action && <div className="absolute bottom-[17px] right-5">{action}</div>}
     </header>
   );
 }

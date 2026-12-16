@@ -4,15 +4,15 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
 import { POST_CATEGORIES, type Post, type PostCategory } from "@/data/posts";
-import { update } from "@/lib/store";
+import { update, useProfile } from "@/lib/store";
 import { PageHeader, card, screen } from "@/components/ui";
-import { ME } from "@/components/screens/CommunityScreen";
 
 const TITLE_MAX = 40;
 const BODY_MAX = 500;
 
 export default function WriteScreen() {
   const router = useRouter();
+  const me = useProfile();
   const [category, setCategory] = useState<PostCategory>("발견템");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -42,8 +42,8 @@ export default function WriteScreen() {
     const post: Post = {
       id: `my-${Date.now()}`,
       category,
-      author: ME.name,
-      avatar: ME.avatar,
+      author: me.nickname,
+      avatar: me.avatar,
       createdAt: Date.now(),
       title: title.trim(),
       body: body.trim(),
@@ -148,12 +148,12 @@ export default function WriteScreen() {
 }
 
 /** 사진을 가로 900px 이하 JPEG로 줄여서 저장 용량을 아낌 */
-function shrinkImage(file: File): Promise<string> {
+export function shrinkImage(file: File, maxW = 900): Promise<string> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new window.Image();
     img.onload = () => {
-      const scale = Math.min(1, 900 / img.width);
+      const scale = Math.min(1, maxW / img.width);
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);

@@ -49,10 +49,19 @@ export default function CouponScreen() {
 
       {tab === "파밍패스" ? (
         <>
-          {/* 출석 현황판 */}
-          <section aria-label="출석 현황" className={`${card} mt-3 px-5 pb-5 pt-5`}>
+          {/* 출석 현황판: 진한 파랑 배경 + 흰 요소 (아래 쿠폰 목록과 반대 색) */}
+          <section
+            aria-label="출석 현황"
+            className="mt-3 rounded-[22px] bg-[#4f6fd3] px-5 pb-5 pt-5 text-white shadow-card"
+          >
             <div className="flex items-center gap-4">
-              <Image src="/assets/calendar.png" alt="" width={120} height={116} className="w-[54px]" />
+              <Image
+                src="/assets/calendar-check.png"
+                alt=""
+                width={120}
+                height={116}
+                className="w-[54px] drop-shadow-[0_3px_4px_rgb(23_25_85/0.25)]"
+              />
               <p className="text-[18px] font-extrabold leading-snug">
                 출석 체크하고
                 <br />
@@ -60,12 +69,12 @@ export default function CouponScreen() {
               </p>
             </div>
 
-            <div aria-hidden className="mt-4 border-t border-line" />
+            <div aria-hidden className="mt-4 border-t border-white/25" />
 
             <div className="mt-3 flex items-center justify-between text-[13px] font-semibold">
               <span>오늘의 출석</span>
               <span>
-                <b className="text-[18px] font-black text-brand">{count}</b> / {ATTENDANCE_GOAL}회
+                <b className="text-[18px] font-black">{count}</b> / {ATTENDANCE_GOAL}회
               </span>
             </div>
 
@@ -80,7 +89,7 @@ export default function CouponScreen() {
                         type="button"
                         onClick={checkIn}
                         aria-label="오늘 출석하기"
-                        className="flex aspect-square w-full animate-pulse items-center justify-center rounded-full border-2 border-dashed border-brand bg-brand-tint text-brand"
+                        className="flex aspect-square w-full animate-pulse items-center justify-center rounded-full border-2 border-dashed border-white bg-white/25 text-white"
                       >
                         <Plus size={14} strokeWidth={3} />
                       </button>
@@ -88,7 +97,7 @@ export default function CouponScreen() {
                       <span
                         aria-label={done ? `${i + 1}회 출석` : `${i + 1}회 미출석`}
                         className={`flex aspect-square w-full items-center justify-center rounded-full ${
-                          done ? "bg-brand text-white" : "border-2 border-line bg-white"
+                          done ? "bg-white text-[#4f6fd3]" : "bg-white"
                         }`}
                       >
                         {done && <Check size={14} strokeWidth={3.4} />}
@@ -99,7 +108,7 @@ export default function CouponScreen() {
               })}
             </ol>
 
-            <p className="mt-3 text-center text-[12px] font-medium text-navy-soft">
+            <p className="mt-3 text-center text-[12px] font-medium text-white/85">
               {count >= ATTENDANCE_GOAL
                 ? "10회 출석을 모두 채웠어요! 👑"
                 : checkedToday
@@ -134,4 +143,3 @@ export default function CouponScreen() {
     </div>
   );
 }
-

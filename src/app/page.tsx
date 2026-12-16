@@ -1,93 +1,40 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gem, Sparkle } from "lucide-react";
-import Barcode from "@/components/Barcode";
-import SettingsButton from "@/components/SettingsButton";
+import { ArrowRight, Sparkle } from "lucide-react";
+import MyPageButton from "@/components/MyPageButton";
+import PlayerCard from "@/components/PlayerCard";
 import HomeCoupons from "@/components/HomeCoupons";
-import { player } from "@/data/player";
 
 export default function Home() {
   return (
     // 화면 높이를 꽉 채우고, 남는 높이는 상단(하늘)이 가져감 → 배너 바로 밑에 마을이 붙음
-    <div className="flex min-h-full flex-col px-[18px] pb-[calc(var(--tabbar-h)+var(--village-h)-6px)]">
+    <div className="flex min-h-full flex-col px-6 pb-[calc(var(--tabbar-h)+var(--village-h)-6px)]">
       {/* 상단: 성·구름·제목이 가로로 이어진 한 장짜리 그림. 화면이 길면 위쪽 하늘만 늘어남 */}
-      <header className="-mx-[18px] flex flex-1 flex-col justify-end bg-[linear-gradient(to_bottom,var(--color-sky-top)_0%,var(--color-sky-top)_calc(100%-60px),transparent_100%)]">
-        <div className="relative">
+      <header className="-mx-6 flex flex-1 flex-col justify-end pt-[calc(env(safe-area-inset-top)+28px)] bg-[linear-gradient(to_bottom,var(--color-sky-top)_0%,var(--color-sky-top)_calc(100%-60px),transparent_100%)]">
+        <div className="@container relative">
           <Image
-            src="/assets/header.webp"
+            src="/assets/header-home.webp"
             alt=""
             width={838}
             height={303}
             priority
             className="fade-bottom block w-full select-none"
           />
-          <h1 className="sr-only">오늘도 굿윌스토어</h1>
+          {/* 제목은 그림이 아니라 글자 (그림 속 글씨는 지움). cqw = 그림 너비 기준이라 화면 폭이 달라도 그림과 같이 커지고 작아짐 */}
+          <h1 className="title-home absolute left-[23%] top-[20%] text-[9.2cqw] font-extrabold leading-[1.2] tracking-[-0.02em] text-white">
+            <span className="flex items-start gap-[2.4cqw]">
+              오늘도
+              <Sparkle aria-hidden strokeWidth={0} className="mt-[0.8cqw] size-[5.6cqw] fill-white" />
+            </span>
+            <span className="block pl-[6.6cqw]">굿윌스토어</span>
+          </h1>
           {/* 그림 속 톱니바퀴 위에 겹친 실제 설정 버튼 */}
-          <SettingsButton />
+          <MyPageButton />
         </div>
       </header>
 
-      {/* PLAYER ID 카드: 가로형 신분증(ID카드) 레이아웃 */}
-      <section
-        aria-label="내 회원 카드"
-        className="relative z-10 -mt-3 overflow-hidden rounded-[20px] bg-cream shadow-card"
-      >
-        <div className="flex gap-3.5 px-4 pb-3 pt-4">
-          {/* 사진 + 아래 작은 안내문 */}
-          <div className="w-[96px] shrink-0">
-            <Image
-              src="/assets/avatar.webp"
-              alt="내 프로필 사진"
-              width={245}
-              height={227}
-              className="h-[112px] w-[96px] rounded-[10px] object-cover"
-            />
-            <p className="mt-1.5 text-[7.5px] font-bold uppercase leading-[1.35] tracking-wide text-brand">
-              The holder of this card is a player of <i>Goodwill Store</i>
-            </p>
-          </div>
-
-          {/* 제목 + 정보 */}
-          <div className="relative min-w-0 flex-1">
-            <h2 className="text-[25px] font-black leading-[0.95] tracking-tight text-brand-deep">PLAYER</h2>
-            <div className="mt-1 flex items-center gap-1.5">
-              <span className="rounded-[4px] border-[1.5px] border-brand-deep px-1.5 py-[1px] text-[8.5px] font-bold tracking-wide text-brand-deep">
-                GOODWILL STORE
-              </span>
-              <span className="text-[25px] font-black leading-[0.95] tracking-tight text-brand-deep">ID</span>
-            </div>
-            <div aria-hidden className="mt-2 h-[2px] bg-brand-deep/70" />
-            <Sparkle aria-hidden size={16} strokeWidth={0} className="absolute right-0 top-0 fill-amber-300" />
-            <Sparkle aria-hidden size={10} strokeWidth={0} className="absolute right-4 top-4 fill-amber-300" />
-
-            <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1.5">
-              <div>
-                <dt className="text-[9.5px] font-extrabold tracking-wide text-brand-deep">NICKNAME</dt>
-                <dd className="text-[17px] font-black leading-tight">{player.nickname}</dd>
-              </div>
-              <div>
-                <dt className="text-[9.5px] font-extrabold tracking-wide text-brand-deep">GRADE</dt>
-                <dd className="mt-0.5">
-                  <span className="inline-flex h-[22px] items-center gap-1 rounded-full bg-brand pl-1.5 pr-2.5 text-[12px] font-extrabold text-white">
-                    <Gem size={14} className="fill-[#c8875a] text-[#fbe3cf]" strokeWidth={1.8} />
-                    {player.grade}
-                  </span>
-                </dd>
-              </div>
-              <div className="col-span-2">
-                <dt className="text-[9.5px] font-extrabold tracking-wide text-brand-deep">MEMBER NO.</dt>
-                <dd className="font-mono text-[13px] font-bold tracking-wide">{player.memberCode}</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-
-        {/* 아래 띠: 멤버십 바코드 + 이름 */}
-        <div className="flex h-[40px] items-center justify-between gap-3 bg-brand px-4 text-white">
-          <Barcode code={player.memberCode} className="h-[24px] w-[128px] text-white" />
-          <p className="truncate text-[12px] font-extrabold tracking-wide">{player.nickname} | GOODWILL PLAYER</p>
-        </div>
-      </section>
+      {/* PLAYER ID 카드 (마이페이지에서 고친 정보가 반영됨) */}
+      <PlayerCard className="-mt-3" />
 
       {/* 시즌 엔딩 리워드 배너 */}
       <Link

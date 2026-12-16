@@ -6,14 +6,13 @@ import { useState } from "react";
 import { Bookmark, Heart, MessageCircle, MoreHorizontal, Send, SquarePen } from "lucide-react";
 import { POST_CATEGORIES, seedPosts, type Comment, type Post } from "@/data/posts";
 import { timeAgo } from "@/lib/date";
-import { update, useAppState } from "@/lib/store";
+import { update, useAppState, useProfile } from "@/lib/store";
 import { useNowMinute } from "@/lib/useClock";
 import { PageHeader, Segmented, card, screen, useToast } from "@/components/ui";
 
 const FILTERS = ["전체", ...POST_CATEGORIES] as const;
 type Filter = (typeof FILTERS)[number];
 
-export const ME = { name: "굿윌러", avatar: "/assets/avatar.webp" };
 
 export default function CommunityScreen() {
   const s = useAppState();
@@ -30,7 +29,7 @@ export default function CommunityScreen() {
           <Link
             href="/community/write"
             aria-label="글쓰기"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-navy active:bg-white/30"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-white drop-shadow-[0_3px_5px_rgb(52_70_156/0.45)] active:bg-white/30"
           >
             <SquarePen size={28} strokeWidth={2.2} />
           </Link>
@@ -59,6 +58,7 @@ function PostCard({ post, onToast }: { post: Post; onToast: (m: string) => void 
   const s = useAppState();
   const now = useNowMinute();
   const [showAll, setShowAll] = useState(false);
+  const me = useProfile();
   const [draft, setDraft] = useState("");
 
   const liked = !!s.liked[post.id];
@@ -98,7 +98,7 @@ function PostCard({ post, onToast }: { post: Post; onToast: (m: string) => void 
     e.preventDefault();
     const text = draft.trim();
     if (!text) return;
-    const c: Comment = { id: `mc-${Date.now()}`, author: ME.name, avatar: ME.avatar, createdAt: Date.now(), text };
+    const c: Comment = { id: `mc-${Date.now()}`, author: me.nickname, avatar: me.avatar, createdAt: Date.now(), text };
     update((st) => ({
       ...st,
       myComments: { ...st.myComments, [post.id]: [...(st.myComments[post.id] ?? []), c] },

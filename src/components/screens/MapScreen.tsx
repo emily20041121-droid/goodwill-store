@@ -74,7 +74,7 @@ export default function MapScreen() {
       <PageHeader title="매장 찾기" />
 
       {/* 지역 필터 */}
-      <div className="scrollbar-none -mx-[18px] flex gap-2 overflow-x-auto px-[18px] pb-1" role="tablist" aria-label="지역">
+      <div className="scrollbar-none -mx-6 flex gap-2 overflow-x-auto px-6 pb-1" role="tablist" aria-label="지역">
         {REGIONS.map((r) => (
           <button
             key={r}

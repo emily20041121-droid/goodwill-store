@@ -5,7 +5,15 @@
 import { useSyncExternalStore } from "react";
 import type { Post, Comment } from "@/data/posts";
 
+/** 마이페이지에서 고치는 내 정보 (회원카드·커뮤니티에 반영) */
+export type Profile = {
+  nickname: string;
+  avatar: string | null; // 직접 올린 사진 (작게 줄인 data URL). 없으면 기본 사진
+  storeId: string | null; // 자주 가는 매장
+};
+
 export type AppState = {
+  profile: Profile;
   attendance: { count: number; lastDate: string | null };
   issuedCoupons: string[];
   couponIssuedAt: Record<string, number>; // 쿠폰별 발급 시각 (쿠폰 번호·QR에 사용)
@@ -23,6 +31,7 @@ export type AppState = {
 const KEY = "goodwill-store:v1";
 
 export const initialState: AppState = {
+  profile: { nickname: "굿윌러", avatar: null, storeId: null },
   attendance: { count: 3, lastDate: null }, // 시안처럼 3회 출석한 상태로 시작
   issuedCoupons: [],
   couponIssuedAt: {},
@@ -49,6 +58,7 @@ function load() {
         ...initialState,
         ...saved,
         quests: { ...initialState.quests, ...saved.quests },
+        profile: { ...initialState.profile, ...saved.profile },
       };
     }
   } catch {
@@ -100,7 +110,15 @@ export function issueCoupon(id: string) {
   );
 }
 
-/** 발표·테스트용: 모든 진행 상황을 처음으로 되돌림 */
+/** 발표·테스트용: 출석·쿠폰·퀘스트·글을 처음으로 되돌림 (내 프로필은 그대로) */
 export function resetAll() {
-  update(() => initialState);
+  update((st) => ({ ...initialState, profile: st.profile }));
+}
+
+export const DEFAULT_AVATAR = "/assets/avatar.webp";
+
+/** 화면에 쓰는 내 정보: 사진이 없으면 기본 사진 */
+export function useProfile() {
+  const p = useAppState().profile;
+  return { ...p, avatar: p.avatar ?? DEFAULT_AVATAR };
 }
