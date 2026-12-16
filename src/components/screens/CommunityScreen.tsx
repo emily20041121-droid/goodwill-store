@@ -67,6 +67,27 @@ function PostCard({ post, onToast }: { post: Post; onToast: (m: string) => void 
   const commentCount = comments.reduce((n, c) => n + 1 + (c.replies?.length ?? 0), 0);
   const visible = showAll ? comments : comments.slice(0, 1);
   const isMine = s.myPosts.some((p) => p.id === post.id);
+  const myCommentIds = new Set((s.myComments[post.id] ?? []).map((c) => c.id));
+
+  function editComment(id: string, text: string) {
+    update((st) => ({
+      ...st,
+      myComments: {
+        ...st.myComments,
+        [post.id]: (st.myComments[post.id] ?? []).map((c) => (c.id === id ? { ...c, text, editedAt: Date.now() } : c)),
+      },
+    }));
+    onToast("댓글을 수정했어요");
+  }
+
+  function deleteComment(id: string) {
+    if (!window.confirm("이 댓글을 삭제할까요?")) return;
+    update((st) => ({
+      ...st,
+      myComments: { ...st.myComments, [post.id]: (st.myComments[post.id] ?? []).filter((c) => c.id !== id) },
+    }));
+    onToast("댓글을 삭제했어요");
+  }
 
   function toggle(key: "liked" | "bookmarked") {
     update((st) => ({ ...st, [key]: { ...st[key], [post.id]: !st[key][post.id] } }));
@@ -164,7 +185,13 @@ function PostCard({ post, onToast }: { post: Post; onToast: (m: string) => void 
         <ul className="mt-2.5 space-y-2.5">
           {visible.map((c) => (
             <li key={c.id}>
-              <CommentRow c={c} now={now} />
+              <CommentRow
+                c={c}
+                now={now}
+                mine={myCommentIds.has(c.id)}
+                onEdit={(text) => editComment(c.id, text)}
+                onDelete={() => deleteComment(c.id)}
+              />
               {c.replies?.map((r) => (
                 <div key={r.id} className="ml-4 mt-2 flex gap-1.5">
                   <span aria-hidden className="mt-0 h-4 w-3 shrink-0 rounded-bl-md border-b-2 border-l-2 border-line" />
@@ -208,15 +235,86 @@ function PostCard({ post, onToast }: { post: Post; onToast: (m: string) => void 
   );
 }
 
-function CommentRow({ c, now }: { c: Comment; now: number | null }) {
+function CommentRow({
+  c,
+  now,
+  mine = false,
+  onEdit,
+  onDelete,
+}: {
+  c: Comment;
+  now: number | null;
+  mine?: boolean;
+  onEdit?: (text: string) => void;
+  onDelete?: () => void;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [text, setText] = useState(c.text);
+
+  function startEdit() {
+    setText(c.text);
+    setEditing(true);
+  }
+
+  function save(e: React.FormEvent) {
+    e.preventDefault();
+    const next = text.trim();
+    if (!next) return;
+    if (next !== c.text) onEdit?.(next);
+    setEditing(false);
+  }
+
   return (
-    <div className="flex min-w-0 gap-2">
+    <div className="flex min-w-0 flex-1 gap-2">
       <Image src={c.avatar} alt="" width={60} height={58} className="h-7 w-7 shrink-0 rounded-full object-cover" />
-      <div className="min-w-0">
-        <p className="text-[13px] font-extrabold leading-tight">
-          {c.author} <span className="ml-1 text-[11px] font-medium text-navy-soft"><When post={c} now={now} /></span>
-        </p>
-        <p className="text-[13px] font-medium leading-snug">{c.text}</p>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline gap-1">
+          <p className="text-[13px] font-extrabold leading-tight">
+            {c.author}{" "}
+            <span className="ml-1 text-[11px] font-medium text-navy-soft">
+              <When post={c} now={now} />
+              {c.editedAt && " · 수정됨"}
+            </span>
+          </p>
+          {mine && !editing && (
+            <span className="ml-auto flex shrink-0 gap-2 text-[11px] font-bold text-navy-soft">
+              <button type="button" onClick={startEdit} className="active:text-brand">
+                수정
+              </button>
+              <button type="button" onClick={onDelete} className="active:text-rose-500">
+                삭제
+              </button>
+            </span>
+          )}
+        </div>
+        {editing ? (
+          <form onSubmit={save} className="mt-1 flex items-center gap-1.5">
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
+              autoFocus
+              aria-label="댓글 수정"
+              className="h-8 min-w-0 flex-1 rounded-full border border-brand bg-white px-3 text-[13px] outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => setEditing(false)}
+              className="h-8 shrink-0 rounded-full px-2.5 text-[12px] font-bold text-navy-soft active:bg-line"
+            >
+              취소
+            </button>
+            <button
+              type="submit"
+              disabled={!text.trim()}
+              className="h-8 shrink-0 rounded-full bg-brand px-3 text-[12px] font-bold text-white disabled:bg-line"
+            >
+              저장
+            </button>
+          </form>
+        ) : (
+          <p className="whitespace-pre-line break-words text-[13px] font-medium leading-snug">{c.text}</p>
+        )}
       </div>
     </div>
   );

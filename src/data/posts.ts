@@ -7,6 +7,7 @@ export type Comment = {
   avatar: string;
   minutesAgo?: number; // 예시 데이터용
   createdAt?: number; // 내가 단 댓글
+  editedAt?: number; // 내 댓글을 고친 시각
   text: string;
   replies?: Comment[];
 };
