@@ -64,7 +64,7 @@ export default function Home() {
             <dt className="mt-3 text-[12px] font-medium text-navy-soft">등급</dt>
             <dd className="mt-1.5">
               <span className="inline-flex h-[28px] items-center gap-1.5 rounded-full bg-brand pl-2.5 pr-4 text-[15px] font-extrabold text-white">
-                <Gem size={18} className="fill-sky-200 text-white" strokeWidth={1.8} />
+                <Gem size={18} className="fill-[#c8875a] text-[#fbe3cf]" strokeWidth={1.8} />
                 {player.grade}
               </span>
             </dd>
