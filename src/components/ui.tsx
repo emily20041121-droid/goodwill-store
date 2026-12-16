@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Sparkle } from "lucide-react";
 import BackButton from "@/components/BackButton";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -32,7 +33,11 @@ export function PageHeader({
         className={`fade-edges pointer-events-none absolute top-1 w-[184px] ${action ? "right-10" : "right-0"}`}
       />
       <BackButton fallback={back} className="absolute left-3 top-4" />
-      <h1 className="absolute bottom-4 left-5 text-[30px] font-black tracking-tight text-navy">{title}</h1>
+      {/* 홈 상단 "오늘도 굿윌스토어"와 같은 느낌: 흰 글씨 + 아래로 번지는 푸른 그림자 + 반짝이 */}
+      <h1 className="title-home absolute bottom-4 left-5 flex items-start gap-1.5 text-[30px] font-bold tracking-[-0.02em] text-white">
+        {title}
+        <Sparkle aria-hidden size={15} strokeWidth={0} className="mt-0.5 fill-white" />
+      </h1>
       {action && <div className="absolute right-4 top-[52px]">{action}</div>}
     </header>
   );

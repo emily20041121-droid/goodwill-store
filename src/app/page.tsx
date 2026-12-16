@@ -3,13 +3,9 @@ import Link from "next/link";
 import { ArrowRight, Gem, Sparkle } from "lucide-react";
 import Barcode from "@/components/Barcode";
 import SettingsButton from "@/components/SettingsButton";
+import HomeCoupons from "@/components/HomeCoupons";
+import { player } from "@/data/player";
 
-// 나중에 로그인 붙이면 여기만 실제 데이터로 바꾸면 됨
-const player = {
-  nickname: "굿윌러",
-  grade: "BRONZE",
-  memberCode: "GW-2026-000128",
-};
 
 export default function Home() {
   return (
@@ -105,6 +101,9 @@ export default function Home() {
           <ArrowRight size={18} strokeWidth={2.6} />
         </span>
       </Link>
+
+      {/* 이벤트 배너 밑: 바로 받을 수 있는 쿠폰 */}
+      <HomeCoupons />
     </div>
   );
 }

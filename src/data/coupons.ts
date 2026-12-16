@@ -28,3 +28,18 @@ export const generalCoupons: GeneralCoupon[] = [
     requiresQuests: true,
   },
 ];
+
+/** 발급된 쿠폰 한 장을 보여줄 때 쓰는 정보 */
+export type CouponInfo = { id: string; tag: string; label: string; desc: string };
+
+export function findCoupon(id: string): CouponInfo | null {
+  const pass = passCoupons.find((c) => c.id === id);
+  if (pass) return { id, tag: `${pass.need}회 출석`, label: pass.label, desc: "파밍패스 출석 보상" };
+  const g = generalCoupons.find((c) => c.id === id);
+  return g ? { id, tag: g.tag, label: g.label, desc: g.desc } : null;
+}
+
+/** 쿠폰 번호: 쿠폰 종류 + 발급 시각으로 만든 고유 번호 (예: GW-WELCOME-K3X9QZ) */
+export function couponCode(id: string, issuedAt: number) {
+  return `GW-${id.replace(/-/g, "").toUpperCase()}-${issuedAt.toString(36).toUpperCase().slice(-6)}`;
+}

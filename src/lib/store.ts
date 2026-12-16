@@ -8,6 +8,7 @@ import type { Post, Comment } from "@/data/posts";
 export type AppState = {
   attendance: { count: number; lastDate: string | null };
   issuedCoupons: string[];
+  couponIssuedAt: Record<string, number>; // 쿠폰별 발급 시각 (쿠폰 번호·QR에 사용)
   quests: {
     q1: { done: boolean };
     q2: { done: boolean; startedAt: number | null; found: string[] };
@@ -24,6 +25,7 @@ const KEY = "goodwill-store:v1";
 export const initialState: AppState = {
   attendance: { count: 3, lastDate: null }, // 시안처럼 3회 출석한 상태로 시작
   issuedCoupons: [],
+  couponIssuedAt: {},
   quests: { q1: { done: false }, q2: { done: false, startedAt: null, found: [] } },
   rewardClaimed: false,
   myPosts: [],
@@ -83,6 +85,19 @@ export function update(updater: (s: AppState) => AppState) {
 
 export function useAppState() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+/** 쿠폰 받기: 이미 받은 쿠폰이면 아무 일도 안 함 */
+export function issueCoupon(id: string) {
+  update((st) =>
+    st.issuedCoupons.includes(id)
+      ? st
+      : {
+          ...st,
+          issuedCoupons: [...st.issuedCoupons, id],
+          couponIssuedAt: { ...st.couponIssuedAt, [id]: Date.now() },
+        },
+  );
 }
 
 /** 발표·테스트용: 모든 진행 상황을 처음으로 되돌림 */

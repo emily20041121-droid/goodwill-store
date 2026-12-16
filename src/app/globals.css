@@ -130,3 +130,13 @@ body {
 .leaflet-control-attribution {
   font-size: 9px;
 }
+
+/* 화면 제목: 홈 상단 그림 속 제목과 같은 흰 글씨 + 푸른 그림자 */
+.title-home {
+  text-shadow:
+    0 2px 0 rgb(83 106 205 / 0.35),
+    0 4px 10px rgb(52 70 156 / 0.45);
+}
+.title-home svg {
+  filter: drop-shadow(0 2px 4px rgb(52 70 156 / 0.45));
+}

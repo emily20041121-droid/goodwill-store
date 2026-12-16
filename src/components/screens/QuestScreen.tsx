@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Sparkle } from "lucide-react";
 import { QUEST1_CODE } from "@/data/quests";
-import { update, useAppState } from "@/lib/store";
+import { issueCoupon, update, useAppState } from "@/lib/store";
 import { PageHeader, QuestRibbon, StatusPill, card, screen, useToast } from "@/components/ui";
 
 export default function QuestScreen() {
@@ -14,13 +14,8 @@ export default function QuestScreen() {
   const allDone = q1.done && q2.done;
 
   function claimReward() {
-    update((st) => ({
-      ...st,
-      rewardClaimed: true,
-      issuedCoupons: st.issuedCoupons.includes("quest-reward")
-        ? st.issuedCoupons
-        : [...st.issuedCoupons, "quest-reward"],
-    }));
+    update((st) => ({ ...st, rewardClaimed: true }));
+    issueCoupon("quest-reward");
     showToast("응모권 + 20% 할인권을 받았어요! 🎁");
   }
 
