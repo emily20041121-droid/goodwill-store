@@ -1,10 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useSyncExternalStore } from "react";
 import { ChevronLeft } from "lucide-react";
-
-const noop = () => () => {};
 
 /**
  * 왼쪽 위 "뒤로" 버튼: 바로 전 화면으로 돌아감.
@@ -12,22 +9,12 @@ const noop = () => () => {};
  */
 export default function BackButton({
   fallback = "/",
-  hideWithoutHistory = false,
   className = "",
 }: {
   fallback?: string;
-  hideWithoutHistory?: boolean;
   className?: string;
 }) {
   const router = useRouter();
-  const hasHistory = useSyncExternalStore(
-    noop,
-    () => window.history.length > 1,
-    () => !hideWithoutHistory,
-  );
-
-  if (hideWithoutHistory && !hasHistory) return null;
-
   return (
     <button
       type="button"

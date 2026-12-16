@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flag, House, TicketPercent, UsersRound, type LucideIcon } from "lucide-react";
+import { Flag, House, MapPinned, TicketPercent, UsersRound, type LucideIcon } from "lucide-react";
 
 type Tab = { href: string; label: string; icon: LucideIcon };
 
@@ -10,7 +10,10 @@ const LEFT: Tab[] = [
   { href: "/coupon", label: "쿠폰", icon: TicketPercent },
   { href: "/community", label: "커뮤니티", icon: UsersRound },
 ];
-const RIGHT: Tab[] = [{ href: "/quest", label: "퀘스트", icon: Flag }];
+const RIGHT: Tab[] = [
+  { href: "/quest", label: "퀘스트", icon: Flag },
+  { href: "/map", label: "맵", icon: MapPinned },
+];
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);

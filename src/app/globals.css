@@ -93,3 +93,40 @@ body {
   25% { transform: translateX(-6px); }
   75% { transform: translateX(6px); }
 }
+
+/* 지도 매장 핀 (StoreMap) */
+.gw-pin {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 5px;
+  background: var(--color-brand);
+  border: 2.5px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg) translate(3px, -3px);
+  transform-origin: center;
+  box-shadow: 0 3px 8px rgb(23 25 85 / 0.35);
+  width: 30px;
+  height: 30px;
+}
+.gw-pin b {
+  transform: rotate(45deg);
+  color: #fff;
+  font: 900 14px/1 var(--font-sans);
+}
+.gw-pin--on {
+  width: 38px;
+  height: 38px;
+  background: var(--color-navy);
+  padding-top: 8px;
+}
+.gw-pin--on b {
+  font-size: 17px;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-brand-tint);
+}
+.leaflet-control-attribution {
+  font-size: 9px;
+}
