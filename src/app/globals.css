@@ -140,3 +140,23 @@ body {
 .title-home svg {
   filter: drop-shadow(0 2px 4px rgb(52 70 156 / 0.45));
 }
+
+/* 홈 쿠폰 티켓: 위아래 반원 홈을 실제로 뚫음 (뒤 배경이 비쳐 보임) */
+.ticket-cut {
+  -webkit-mask:
+    radial-gradient(circle 11px at 101px 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at 101px 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 11px at 101px 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at 101px 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+
+/* 티켓이 떠 있는 그림자 (mask 때문에 바깥 그림자는 감싼 요소에 줌) */
+.ticket-shadow {
+  filter: drop-shadow(0 8px 14px rgb(40 52 140 / 0.28)) drop-shadow(0 2px 3px rgb(40 52 140 / 0.18));
+}
+
+/* 홈 쿠폰 덱: 뒤에 깔린 장은 글씨를 흐리게 (HomeCoupons 가 --ink 조절) */
+[data-deck] .ticket-cut > * {
+  opacity: var(--ink, 1);
+}

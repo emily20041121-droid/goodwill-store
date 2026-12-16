@@ -6,7 +6,6 @@ import SettingsButton from "@/components/SettingsButton";
 import HomeCoupons from "@/components/HomeCoupons";
 import { player } from "@/data/player";
 
-
 export default function Home() {
   return (
     // 화면 높이를 꽉 채우고, 남는 높이는 상단(하늘)이 가져감 → 배너 바로 밑에 마을이 붙음
@@ -28,49 +27,65 @@ export default function Home() {
         </div>
       </header>
 
-      {/* PLAYER ID 카드 */}
+      {/* PLAYER ID 카드: 가로형 신분증(ID카드) 레이아웃 */}
       <section
         aria-label="내 회원 카드"
-        className="relative z-10 -mt-3 rounded-[24px] bg-cream px-[30px] pb-5 pt-5 shadow-card"
+        className="relative z-10 -mt-3 overflow-hidden rounded-[20px] bg-cream shadow-card"
       >
-        <CornerHatch className="right-4 top-4" />
-        <CornerHatch className="bottom-4 left-4" />
-        <CornerHatch className="bottom-4 right-4 -scale-x-100" />
+        <div className="flex gap-3.5 px-4 pb-3 pt-4">
+          {/* 사진 + 아래 작은 안내문 */}
+          <div className="w-[96px] shrink-0">
+            <Image
+              src="/assets/avatar.webp"
+              alt="내 프로필 사진"
+              width={245}
+              height={227}
+              className="h-[112px] w-[96px] rounded-[10px] object-cover"
+            />
+            <p className="mt-1.5 text-[7.5px] font-bold uppercase leading-[1.35] tracking-wide text-brand">
+              The holder of this card is a player of <i>Goodwill Store</i>
+            </p>
+          </div>
 
-        <h2 className="-ml-3 flex items-center gap-2 text-[20px] font-black tracking-tight">
-          <span aria-hidden className="h-[15px] w-[9px] -skew-x-[20deg] rounded-[2px] bg-brand-tint" />
-          PLAYER ID
-        </h2>
-
-        <div className="mt-4 flex items-center">
-          <Image
-            src="/assets/avatar.webp"
-            alt="내 프로필 사진"
-            width={245}
-            height={227}
-            className="h-[108px] w-[112px] rounded-[16px] object-cover"
-          />
-          <div aria-hidden className="mx-4 h-[104px] w-px bg-line" />
-          <dl className="relative flex-1">
-            <dt className="text-[12px] font-medium text-navy-soft">닉네임</dt>
-            <dd className="mt-0.5 text-[24px] font-black leading-tight">{player.nickname}</dd>
-            <dt className="mt-3 text-[12px] font-medium text-navy-soft">등급</dt>
-            <dd className="mt-1.5">
-              <span className="inline-flex h-[28px] items-center gap-1.5 rounded-full bg-brand pl-2.5 pr-4 text-[15px] font-extrabold text-white">
-                <Gem size={18} className="fill-[#c8875a] text-[#fbe3cf]" strokeWidth={1.8} />
-                {player.grade}
+          {/* 제목 + 정보 */}
+          <div className="relative min-w-0 flex-1">
+            <h2 className="text-[25px] font-black leading-[0.95] tracking-tight text-brand-deep">PLAYER</h2>
+            <div className="mt-1 flex items-center gap-1.5">
+              <span className="rounded-[4px] border-[1.5px] border-brand-deep px-1.5 py-[1px] text-[8.5px] font-bold tracking-wide text-brand-deep">
+                GOODWILL STORE
               </span>
-            </dd>
-            <Sparkle aria-hidden size={20} strokeWidth={0} className="absolute right-0 top-[38px] fill-amber-300" />
-            <Sparkle aria-hidden size={13} strokeWidth={0} className="absolute -right-2 top-[60px] fill-amber-300" />
-          </dl>
+              <span className="text-[25px] font-black leading-[0.95] tracking-tight text-brand-deep">ID</span>
+            </div>
+            <div aria-hidden className="mt-2 h-[2px] bg-brand-deep/70" />
+            <Sparkle aria-hidden size={16} strokeWidth={0} className="absolute right-0 top-0 fill-amber-300" />
+            <Sparkle aria-hidden size={10} strokeWidth={0} className="absolute right-4 top-4 fill-amber-300" />
+
+            <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1.5">
+              <div>
+                <dt className="text-[9.5px] font-extrabold tracking-wide text-brand-deep">NICKNAME</dt>
+                <dd className="text-[17px] font-black leading-tight">{player.nickname}</dd>
+              </div>
+              <div>
+                <dt className="text-[9.5px] font-extrabold tracking-wide text-brand-deep">GRADE</dt>
+                <dd className="mt-0.5">
+                  <span className="inline-flex h-[22px] items-center gap-1 rounded-full bg-brand pl-1.5 pr-2.5 text-[12px] font-extrabold text-white">
+                    <Gem size={14} className="fill-[#c8875a] text-[#fbe3cf]" strokeWidth={1.8} />
+                    {player.grade}
+                  </span>
+                </dd>
+              </div>
+              <div className="col-span-2">
+                <dt className="text-[9.5px] font-extrabold tracking-wide text-brand-deep">MEMBER NO.</dt>
+                <dd className="font-mono text-[13px] font-bold tracking-wide">{player.memberCode}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
 
-        <div aria-hidden className="mt-5 border-t-[2.5px] border-dotted border-brand-dot" />
-
-        <div className="mt-3 flex flex-col items-center">
-          <Barcode code={player.memberCode} className="h-[36px] w-[210px] text-navy" />
-          <p className="mt-2 text-[14px] font-bold">멤버십 바코드</p>
+        {/* 아래 띠: 멤버십 바코드 + 이름 */}
+        <div className="flex h-[40px] items-center justify-between gap-3 bg-brand px-4 text-white">
+          <Barcode code={player.memberCode} className="h-[24px] w-[128px] text-white" />
+          <p className="truncate text-[12px] font-extrabold tracking-wide">{player.nickname} | GOODWILL PLAYER</p>
         </div>
       </section>
 
@@ -105,23 +120,5 @@ export default function Home() {
       {/* 이벤트 배너 밑: 바로 받을 수 있는 쿠폰 */}
       <HomeCoupons />
     </div>
-  );
-}
-
-// 카드 모서리의 사선 점선 장식
-function CornerHatch({ className }: { className: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 20 20" className={`absolute h-5 w-5 text-brand-dot ${className}`}>
-      <line
-        x1="3"
-        y1="3"
-        x2="17"
-        y2="17"
-        stroke="currentColor"
-        strokeWidth="2.6"
-        strokeDasharray="2.6 2"
-        strokeLinecap="butt"
-      />
-    </svg>
   );
 }

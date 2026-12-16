@@ -11,6 +11,7 @@ export function TicketRow({
   lockedText,
   onIssue,
   actionLabel = "쿠폰 발급",
+  floating = false,
 }: {
   tag: string;
   label: string;
@@ -19,22 +20,42 @@ export function TicketRow({
   lockedText: string;
   onIssue: () => void;
   actionLabel?: string;
+  /** 상자 없이 한 장씩 떠 있는 티켓 (홈): 반원 홈을 실제로 뚫고 더 크게 */
+  floating?: boolean;
 }) {
   return (
-    <div className="relative flex h-[62px] items-center overflow-hidden rounded-[12px] border-[1.5px] border-[#c3cff8] bg-white">
-      <div className="flex h-full w-[86px] shrink-0 items-center justify-center bg-brand-tint px-2 text-center text-[12px] font-bold leading-tight text-navy-soft">
-        {tag}
+    <div
+      className={`relative flex items-center overflow-hidden bg-white ${
+        floating ? "ticket-cut h-[104px] rounded-[20px]" : "h-[62px] rounded-[12px] border-[1.5px] border-[#c3cff8]"
+      }`}
+    >
+      <div
+        className={`flex h-full shrink-0 items-center justify-center bg-brand-tint px-2 text-center font-bold ${floating ? "w-[100px] text-[14px]" : "w-[86px] text-[12px]"}`}
+      >
+        <span className="leading-tight text-navy-soft">{tag}</span>
       </div>
       {/* 절취선 + 양쪽 반원 홈 */}
       <div aria-hidden className="relative h-full border-l-2 border-dashed border-[#c3cff8]">
-        <span className="absolute -left-[7px] -top-[7px] h-3 w-3 rounded-full border-[1.5px] border-[#c3cff8] bg-cream" />
-        <span className="absolute -bottom-[7px] -left-[7px] h-3 w-3 rounded-full border-[1.5px] border-[#c3cff8] bg-cream" />
+        {!floating && (
+          <>
+            <span className="absolute -left-[7px] -top-[7px] h-3 w-3 rounded-full border-[1.5px] border-[#c3cff8] bg-cream" />
+            <span className="absolute -bottom-[7px] -left-[7px] h-3 w-3 rounded-full border-[1.5px] border-[#c3cff8] bg-cream" />
+          </>
+        )}
       </div>
       <div className="min-w-0 flex-1 px-3">
-        <p className={`text-[22px] font-black leading-none tracking-tight ${state === "locked" ? "text-navy/40" : ""}`}>
+        <p
+          className={`${floating ? "whitespace-nowrap text-[29px]" : "text-[22px]"} font-black leading-none tracking-tight ${state === "locked" ? "text-navy/40" : ""}`}
+        >
           {label}
         </p>
-        {desc && <p className="mt-1 truncate text-[11px] font-medium text-navy-soft">{desc}</p>}
+        {desc && (
+          <p
+            className={`truncate font-medium text-navy-soft ${floating ? "mt-1.5 text-[12.5px]" : "mt-1 text-[11px]"}`}
+          >
+            {desc}
+          </p>
+        )}
       </div>
       <div className="pr-3">
         {state === "ready" && (
