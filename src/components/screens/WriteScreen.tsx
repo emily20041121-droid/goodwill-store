@@ -57,7 +57,7 @@ export default function WriteScreen() {
 
   return (
     <form onSubmit={submit} className={screen}>
-      <PageHeader title="글쓰기" back={{ href: "/community", label: "커뮤니티" }} />
+      <PageHeader title="글쓰기" back="/community" />
 
       <section className={`${card} space-y-4 px-4 py-4`}>
         <fieldset>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Gem, Sparkle } from "lucide-react";
 import Barcode from "@/components/Barcode";
 import SettingsButton from "@/components/SettingsButton";
+import BackButton from "@/components/BackButton";
 
 // 나중에 로그인 붙이면 여기만 실제 데이터로 바꾸면 됨
 const player = {
@@ -26,6 +27,7 @@ export default function Home() {
             priority
             className="fade-bottom block w-full select-none"
           />
+          <BackButton hideWithoutHistory className="absolute left-2 top-3" />
           <h1 className="sr-only">오늘도 굿윌스토어</h1>
           {/* 그림 속 톱니바퀴 위에 겹친 실제 설정 버튼 */}
           <SettingsButton />

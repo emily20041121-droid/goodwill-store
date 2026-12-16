@@ -55,7 +55,7 @@ export default function Quest1Screen() {
 
   return (
     <div className={screen}>
-      <PageHeader title="QUEST 01" back={{ href: "/quest", label: "퀘스트" }} />
+      <PageHeader title="QUEST 01" back="/quest" />
 
       {/* 소개 */}
       <section className={`${card} overflow-hidden pb-5`}>

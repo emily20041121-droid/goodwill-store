@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import BackButton from "@/components/BackButton";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft } from "lucide-react";
 
 /** 크림색 카드 공통 스타일 */
 export const card = "rounded-[22px] bg-cream shadow-card";
@@ -18,7 +17,8 @@ export function PageHeader({
   action,
 }: {
   title: string;
-  back?: { href: string; label: string };
+  /** 돌아갈 화면이 없을 때 갈 곳 (기본: 홈) */
+  back?: string;
   action?: ReactNode;
 }) {
   return (
@@ -31,15 +31,7 @@ export function PageHeader({
         priority
         className={`fade-edges pointer-events-none absolute top-1 w-[184px] ${action ? "right-10" : "right-0"}`}
       />
-      {back && (
-        <Link
-          href={back.href}
-          className="absolute left-3 top-4 flex items-center gap-0.5 rounded-full py-1 pl-1 pr-3 text-[14px] font-bold text-white drop-shadow active:bg-white/20"
-        >
-          <ChevronLeft size={20} strokeWidth={2.6} />
-          {back.label}
-        </Link>
-      )}
+      <BackButton fallback={back} className="absolute left-3 top-4" />
       <h1 className="absolute bottom-4 left-5 text-[30px] font-black tracking-tight text-navy">{title}</h1>
       {action && <div className="absolute right-4 top-[52px]">{action}</div>}
     </header>

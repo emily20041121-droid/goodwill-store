@@ -50,7 +50,7 @@ export default function Quest2Screen() {
 
   return (
     <div className={screen}>
-      <PageHeader title="QUEST 02" back={{ href: "/quest", label: "퀘스트" }} />
+      <PageHeader title="QUEST 02" back="/quest" />
 
       <section className={`${card} overflow-hidden pb-5`}>
         <div className="flex items-center justify-between pr-4 pt-4">
