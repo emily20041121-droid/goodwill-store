@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#829bfb",
+  themeColor: "#7c99fd",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -26,10 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* 하단: 마을 그림이 탭바 바로 위에 붙어 있음 (모든 화면 공통) */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0">
             <Image
-              src="/assets/village.png"
+              src="/assets/village.webp"
               alt=""
-              width={1108}
-              height={228}
+              width={838}
+              height={163}
               priority
               className="fade-top block w-full select-none"
             />

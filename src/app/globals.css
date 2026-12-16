@@ -3,7 +3,7 @@
 
 /* 시안에서 뽑은 색. 바꿀 땐 여기만 고치면 전체에 반영됨 */
 @theme {
-  --color-sky-top: #829bfb;
+  --color-sky-top: #7c99fd;
   --color-sky-mid: #9cafff;
   --color-sky-bottom: #d5dbfe;
   --color-cream: #fdf9f3;
@@ -25,7 +25,7 @@
 /* 하단 탭바 높이, 마을 그림 높이(가로 폭 기준 비율) */
 :root {
   --tabbar-h: 62px;
-  --village-h: calc(min(100vw, 430px) * 228 / 1108);
+  --village-h: calc(min(100vw, 430px) * 163 / 838);
 }
 
 html,
@@ -82,4 +82,7 @@ body {
 }
 .fade-x {
   mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 84%, transparent 100%);
+}
+.fade-bottom {
+  mask-image: linear-gradient(to top, transparent 0%, #000 14%);
 }

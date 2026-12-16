@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gem, Settings, Sparkle } from "lucide-react";
+import { ArrowRight, Gem, Sparkle } from "lucide-react";
 import Barcode from "@/components/Barcode";
 
 // 나중에 로그인 붙이면 여기만 실제 데이터로 바꾸면 됨
@@ -14,49 +14,31 @@ export default function Home() {
   return (
     // 화면 높이를 꽉 채우고, 남는 높이는 상단(하늘)이 가져감 → 배너 바로 밑에 마을이 붙음
     <div className="flex min-h-full flex-col px-[18px] pb-[calc(var(--tabbar-h)+var(--village-h)-6px)]">
-      <header className="relative -mx-[18px] min-h-[178px] flex-1">
-        <button
-          type="button"
-          aria-label="설정"
-          className="absolute right-5 top-3 z-10 p-1 text-white drop-shadow-[0_2px_3px_rgb(40_52_150/0.4)] active:scale-90"
-        >
-          <Settings size={30} strokeWidth={2.3} />
-        </button>
-
-        <Image
-          src="/assets/castle-left.png"
-          alt=""
-          width={232}
-          height={352}
-          priority
-          className="fade-island absolute bottom-0 left-0 w-[80px]"
-        />
-        <Image
-          src="/assets/castle-right.png"
-          alt=""
-          width={334}
-          height={280}
-          priority
-          className="fade-island absolute bottom-0 right-0 w-[116px]"
-        />
-
-        <h1 className="title-soft absolute bottom-[50px] left-[82px] text-[33px] font-black leading-[1.18]">
-          오늘도
-          <br />
-          <span className="ml-[26px]">굿윌스토어</span>
-        </h1>
-        <Sparkle
-          aria-hidden
-          size={26}
-          strokeWidth={0}
-          className="absolute bottom-[100px] left-[203px] fill-white drop-shadow-[0_2px_4px_rgb(40_52_150/0.4)]"
-        />
+      {/* 상단: 성·구름·제목이 가로로 이어진 한 장짜리 그림. 화면이 길면 위쪽 하늘만 늘어남 */}
+      <header className="-mx-[18px] flex flex-1 flex-col justify-end bg-sky-top">
+        <div className="relative">
+          <Image
+            src="/assets/header.webp"
+            alt=""
+            width={838}
+            height={303}
+            priority
+            className="fade-bottom block w-full select-none"
+          />
+          <h1 className="sr-only">오늘도 굿윌스토어</h1>
+          {/* 그림 속 톱니바퀴 위에 겹친 실제 설정 버튼 */}
+          <button
+            type="button"
+            aria-label="설정"
+            className="absolute left-[86.5%] top-[8%] h-[22%] w-[9.5%] rounded-full active:bg-white/20"
+          />
+        </div>
       </header>
 
       {/* PLAYER ID 카드 */}
       <section
         aria-label="내 회원 카드"
-        className="relative rounded-[24px] bg-cream px-[30px] pb-5 pt-5 shadow-card"
+        className="relative z-10 -mt-3 rounded-[24px] bg-cream px-[30px] pb-5 pt-5 shadow-card"
       >
         <CornerHatch className="right-4 top-4" />
         <CornerHatch className="bottom-4 left-4" />
@@ -69,10 +51,10 @@ export default function Home() {
 
         <div className="mt-4 flex items-center">
           <Image
-            src="/assets/avatar.png"
+            src="/assets/avatar.webp"
             alt="내 프로필 사진"
-            width={312}
-            height={304}
+            width={245}
+            height={227}
             className="h-[108px] w-[112px] rounded-[16px] object-cover"
           />
           <div aria-hidden className="mx-4 h-[104px] w-px bg-line" />
@@ -106,10 +88,10 @@ export default function Home() {
         style={{ background: "linear-gradient(100deg, #536acd 0%, #5f78d8 50%, #6680e2 100%)" }}
       >
         <Image
-          src="/assets/chest.png"
+          src="/assets/chest.webp"
           alt=""
-          width={336}
-          height={328}
+          width={244}
+          height={230}
           className="fade-x absolute bottom-0 left-[196px] h-full w-auto"
         />
         <div className="relative z-10 pl-[22px] pt-[16px] text-white">
