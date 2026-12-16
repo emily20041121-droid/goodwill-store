@@ -6,7 +6,7 @@ import Barcode from "@/components/Barcode";
 // 나중에 로그인 붙이면 여기만 실제 데이터로 바꾸면 됨
 const player = {
   nickname: "굿윌러",
-  grade: "GOOD PICK",
+  grade: "BRONZE",
   memberCode: "GW-2026-000128",
 };
 
@@ -15,7 +15,7 @@ export default function Home() {
     // 화면 높이를 꽉 채우고, 남는 높이는 상단(하늘)이 가져감 → 배너 바로 밑에 마을이 붙음
     <div className="flex min-h-full flex-col px-[18px] pb-[calc(var(--tabbar-h)+var(--village-h)-6px)]">
       {/* 상단: 성·구름·제목이 가로로 이어진 한 장짜리 그림. 화면이 길면 위쪽 하늘만 늘어남 */}
-      <header className="-mx-[18px] flex flex-1 flex-col justify-end bg-sky-top">
+      <header className="-mx-[18px] flex flex-1 flex-col justify-end bg-[linear-gradient(to_bottom,var(--color-sky-top)_0%,var(--color-sky-top)_calc(100%-60px),transparent_100%)]">
         <div className="relative">
           <Image
             src="/assets/header.webp"

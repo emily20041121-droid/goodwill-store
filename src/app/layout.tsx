@@ -33,7 +33,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               priority
               className="fade-top block w-full select-none"
             />
-            <div className="h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))]" />
+            {/* 탭바 둥근 모서리 뒤로 하늘 대신 마을 땅이 보이게: 마을 아랫부분을 뒤집어 이어 붙임 (탭바에 가려 모서리만 보임) */}
+            <div className="relative h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))]">
+              <Image
+                src="/assets/village.webp"
+                alt=""
+                width={838}
+                height={163}
+                className="absolute inset-x-0 top-0 h-6 w-full -scale-y-100 select-none object-cover object-bottom"
+              />
+            </div>
           </div>
           <BottomNav />
         </div>
